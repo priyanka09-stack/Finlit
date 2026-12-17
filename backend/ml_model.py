@@ -29,7 +29,7 @@ def _sigmoid(x):
 
 
 def predict_pass_probability(features):
-    """6 features -> pass probability (0 se 1). Keras model ka forward pass, bina TensorFlow ke."""
+  
     if _MODEL is None:
         return None
     a = features
@@ -44,7 +44,7 @@ def predict_pass_probability(features):
 
 
 def build_features(student, module, attempt_count, past_pass_rate, total_modules):
-    """Order wahi hai jo training mein tha: topic, avg, difficulty, past_pass, experience, progress."""
+    
     scores = student.get("topic_scores", {})
     percents = [v["percent"] for v in scores.values() if "percent" in v]
     topic = scores.get(module["topic"], {}).get("percent", 50) / 100

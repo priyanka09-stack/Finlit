@@ -7,6 +7,8 @@ from datetime import datetime
 from bson import ObjectId
 from risk_questions import RISK_QUESTIONS, calculate_profile
 load_dotenv()
+
+
 from diagnostic_questions import DIAGNOSTIC_QUESTIONS, evaluate_diagnostic
 from learning_path import build_path, get_pace
 from module_quizzes import MODULE_QUIZZES, PASS_PERCENT, evaluate_module_quiz, update_mastery
@@ -39,11 +41,10 @@ def db_test():
     client.admin.command("ping")
     return jsonify({"db": "connected"})
 
+
 from functools import wraps
-
-
 def student_access(fn):
-    """Sirf wahi student (ya educator) jiska ye data hai. Baaki ko 401/403."""
+  
     @wraps(fn)
     def wrapper(*args, **kwargs):
         user = current_user()
@@ -160,7 +161,7 @@ def get_student(student_id):
 
 @app.route("/api/risk-quiz", methods=["GET"])
 def get_risk_quiz():
-    # points student ko nahi dikhaate, sirf question aur option text
+   
     questions = [
         {
             "id": q["id"],
@@ -213,7 +214,7 @@ def get_module(module_id):
     return jsonify(serialize(module))
 @app.route("/api/diagnostic", methods=["GET"])
 def get_diagnostic():
-    # answer student ko nahi dikhate
+
     questions = [
         {"id": q["id"], "topic": q["topic"], "question": q["question"], "options": q["options"]}
         for q in DIAGNOSTIC_QUESTIONS
@@ -306,7 +307,7 @@ def get_module_quiz(module_id):
     questions = get_quiz_questions(module_id)
     if not questions:
         return jsonify({"error": "quiz not found"}), 404
-    # answer student ko nahi dikhate
+   
     return jsonify([
         {"id": q["id"], "question": q["question"], "options": q["options"]}
         for q in questions
@@ -355,7 +356,6 @@ def submit_module_quiz(student_id, module_id):
         update["$addToSet"] = {"completed_modules": module_id}
     db.students.update_one({"_id": ObjectId(student_id)}, update)
 
-    # attempt save (dashboard aur ML ke kaam aayega)
     db.attempts.insert_one({
         "student_id": student_id,
         "module_id": module_id,
@@ -367,7 +367,7 @@ def submit_module_quiz(student_id, module_id):
         "time": datetime.utcnow().isoformat(),
     })
 
-    # updated student se naya path
+  
     student = db.students.find_one({"_id": ObjectId(student_id)})
     modules = list(db.modules.find({}, {"content": 0}))
     count, rate = attempt_stats(student_id)
@@ -391,7 +391,7 @@ def safe_quote(symbol):
     try:
         return get_quote(symbol)
     except Exception:
-        return None  # ek stock fail ho to baaki chalte rahein
+        return None  
 
 
 @app.route("/api/market/stocks", methods=["GET"])
@@ -566,7 +566,7 @@ def portfolio_feedback(student_id):
 
     analysis = analyze_portfolio(holdings, student.get("risk_profile"))
 
-    # feedback se related modules suggest karo (jo abhi complete nahi hue)
+ 
     completed = student.get("completed_modules", [])
     suggested = []
     for topic in analysis["focus_topics"]:
@@ -593,7 +593,7 @@ def market_condition():
     level = index["volatility_level"]
     change = index["change_percent"]
 
-    # demo/testing ke liye: ?simulate=volatile
+  
     if request.args.get("simulate") == "volatile":
         level = "high"
         change = -3.2

@@ -1,8 +1,8 @@
 from ml_model import build_features, predict_pass_probability, model_available
-UNASSESSED = 50  # jis topic ka diagnostic score nahi hai, use neutral maano (0 nahi)
+UNASSESSED = 50  
 
 def target_level(percent):
-    """Topic score se student ka level (rule-based fallback)."""
+  
     if percent < 50:
         return "easy"
     if percent < 80:
@@ -10,8 +10,8 @@ def target_level(percent):
     return "hard"
 
 
-def get_pace(topic_scores):
-    """Average score se pace aur modules per session."""
+def get_pace(topic_scores):        #learning pace
+  
     if not topic_scores:
         return "normal", 2
     avg = sum(s["percent"] for s in topic_scores.values()) / len(topic_scores)
@@ -23,7 +23,6 @@ def get_pace(topic_scores):
 
 
 def zone_bonus(p):
-    """Seekhne ka sahi zone: pass probability ~70% pe sabse zyada bonus (max 30), 40% se kam ya 100% pe zero."""
     return 30 * max(0.0, 1 - abs(p - 0.7) / 0.3)
 
 

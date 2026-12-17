@@ -43,7 +43,7 @@ export default function Dashboard() {
   return (
     <>
       <div className="page-head">
-        <h1>Welcome, {student.name} ❤️</h1>
+        <h1>Welcome, {student.name} </h1>
         <p>Here is where you stand today.</p>
       </div>
 

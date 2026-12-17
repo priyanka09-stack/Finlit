@@ -1,4 +1,3 @@
-# Ye thresholds tune kar sakte ho (daily volatility % ke hisaab se)
 RISK_LOW = 1.0
 RISK_HIGH = 1.5
 CONCENTRATION_LIMIT = 50  # ek stock itne % se zyada ho to warning
